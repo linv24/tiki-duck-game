@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 6 Degrees of Tiki
 
-## Getting Started
+A web-based puzzle game built with Next.js. Puzzle creators build connection graphs; players fill in the blanks.
 
-First, run the development server:
+## How the game works
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Each puzzle is a graph of connected nodes. Some nodes are filled in as clues — others are left blank for the player to complete. Every connected pair of nodes must be **directly related**.
+
+### Node shapes and what they mean
+
+| Shape | Meaning |
+|-------|---------|
+| Oval | The **Tiki Reference** (central anchor of the puzzle) |
+| Circle | A **Movie or TV show** |
+| Triangle | A **Song** title |
+| Diamond | A **Band or group** name |
+| Square | The **real name of a performer** |
+
+Items shown in **quotes** are lines spoken in a movie or TV show.
+
+### Rules
+
+- Start from any filled-in node (or the Tiki Reference) and work outward.
+- Each blank must be filled with something **directly related** to every node it connects to.
+- Two connected people nodes means they are related (siblings, spouse, parent/child, etc.).
+- Position and size of nodes on the board don't matter — only the connections do.
+
+### Example
+
+Starting from **Jamie Lee Curtis**: her mother is **Janet Leigh**. Angela Lansbury sang **Beauty and the Beast**. Janet Leigh and Angela Lansbury both appeared in **The Manchurian Candidate**. Angela Lansbury also appeared in **Blue Hawaii** (the Tiki Reference).
+
+## Project structure
+
+```
+app/
+  page.tsx              # Player view ("Today's Puzzle")
+  admin/page.tsx        # Puzzle creator editor
+  components/
+    PuzzleBoard.tsx     # Drag-and-drop puzzle editor (React Flow)
+    HowToPlayButton.tsx # In-game instructions modal
+    EditableNode.tsx    # Generic editable node component
+src/
+  dataModels.tsx        # Puzzle, Node, Edge types and NodeType enum
+  util.tsx              # Puzzle export utility (stub)
+data/
+  sample_puzzles/       # Reference puzzle images used during development
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Running locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open [http://localhost:3000](http://localhost:3000) to play, or [http://localhost:3000/admin](http://localhost:3000/admin) to create puzzles.
 
-## Learn More
+## Tech stack
 
-To learn more about Next.js, take a look at the following resources:
+- [Next.js](https://nextjs.org) 16 (App Router)
+- [React](https://react.dev) 19
+- [React Flow](https://reactflow.dev) — node graph editor
+- [Tailwind CSS](https://tailwindcss.com) 4
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## What's implemented
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Puzzle editor (`/admin`): drag-and-drop canvas, all five node types with correct shapes, resizable nodes, editable text, blank/filled toggle, node connections
+- How-to-play modal with full rules on the player page
+- Data models for `Puzzle`, `Node`, and `Edge`
 
-## Deploy on Vercel
+## What's not yet implemented
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Player-facing puzzle board (filling in blanks, answer validation)
+- Puzzle persistence / backend storage
+- Puzzle loading on the home page
+- Daily puzzle scheduling
