@@ -33,23 +33,49 @@ Starting from **Jamie Lee Curtis**: her mother is **Janet Leigh**. Angela Lansbu
 
 ```
 app/
-  page.tsx              # Player view ("Today's Puzzle")
-  admin/page.tsx        # Puzzle creator editor
+  page.tsx                          # Player puzzle browser
+  admin/page.tsx                    # Puzzle creator editor
   components/
-    PuzzleBoard.tsx     # Drag-and-drop puzzle editor (React Flow)
-    HowToPlayButton.tsx # In-game instructions modal
-    EditableNode.tsx    # Generic editable node component
+    PuzzleBoard.tsx                 # Drag-and-drop puzzle editor (React Flow)
+    HowToPlayButton.tsx             # In-game instructions modal
+  api/puzzles/
+    route.ts                        # GET list, POST create
+    [id]/route.ts                   # GET single, PUT update
+    [id]/publish/route.ts           # POST publish
+    [id]/validate/route.ts          # POST validate answers
 src/
-  dataModels.tsx        # Puzzle, Node, Edge types and NodeType enum
-  util.tsx              # Puzzle export utility (stub)
+  dataModels.ts                     # Domain types (Puzzle, Node, Edge, NodeType)
+  db.ts                             # Supabase client, DB row types, mapping functions
+  validation.ts                     # Normalized answer matching
+supabase/
+  migrations/001_create_puzzles.sql # Database schema
 data/
-  sample_puzzles/       # Reference puzzle images used during development
+  sample_puzzles/                   # Reference puzzle images used during development
 ```
 
 ## Running locally
 
+**1. Install dependencies**
 ```bash
 npm install
+```
+
+**2. Set up environment variables**
+
+Copy the example env file and fill in your Supabase credentials:
+```bash
+cp .env.local.example .env.local
+```
+
+Open `.env.local` and set the two values — both are found in your Supabase dashboard under **Project Settings → API**:
+
+```
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+```
+
+**3. Start the dev server**
+```bash
 npm run dev
 ```
 
